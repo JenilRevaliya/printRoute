@@ -168,9 +168,8 @@ printRoute is a platform with significant potential for growth. Here are some of
 
 |     |     |
 | --- | --- |
-| ![Shop Dashboard](Screenshot%202025-10-06%20at%2012.46.49%E2%80%AFPM.png) |
+| ![Dashboard](Screenshot%202025-10-06%20at%2012.46.43%E2%80%AFPM.png) | ![Shop Dashboard](Screenshot%202025-10-06%20at%2012.46.49%E2%80%AFPM.png) |
 | ![User Dashboard](Screenshot%202025-10-06%20at%2012.46.57%E2%80%AFPM.png) | ![Mobile Dashboard](Screenshot%202025-10-06%20at%2012.47.18%E2%80%AFPM.png) |
 | ![Payment](Screenshot%202025-10-06%20at%2012.47.24%E2%80%AFPM.png) | ![Profile](Screenshot%202025-10-06%20at%2012.47.44%E2%80%AFPM.png) |
 | ![Orders](Screenshot%202025-10-06%20at%2012.47.50%E2%80%AFPM.png) | ![Order Details](Screenshot%202025-10-06%20at%2012.47.59%E2%80%AFPM.png) |
 | ![Shop Selection](Screenshot%202025-10-06%20at%2012.48.24%E2%80%AFPM.png) | ![Upload](Screenshot%202025-10-06%20at%2012.48.32%E2%80%AFPM.png) |
-| ![Login](Screenshot%202025-10-06%20at%2012.52.04%E2%80%AFPM.png) | |
