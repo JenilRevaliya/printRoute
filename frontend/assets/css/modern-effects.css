@@ -1,0 +1,321 @@
+/* Modern Effects for printRoute */
+
+/* --- Modern Effects Variables --- */
+:root {
+    /* New Modern Effects Variables */
+    --purple-primary: rgba(132, 0, 255, 1);
+    --purple-glow: rgba(132, 0, 255, 0.2);
+    --purple-border: rgba(132, 0, 255, 0.8);
+    --border-color: #392e4e;
+    --background-dark: #060010;
+    --glow-intensity: 0;
+    --glow-x: 50%;
+    --glow-y: 50%;
+    --glow-radius: 200px;
+}
+
+/* --- Modern Card Grid System --- */
+.card-grid {
+    display: grid;
+    gap: 0.5em;
+    padding: 0.75em;
+    max-width: 54em;
+    font-size: clamp(1rem, 0.9rem + 0.5vw, 1.5rem);
+    margin: 0 auto;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    aspect-ratio: 4/3;
+    min-height: 200px;
+    width: 100%;
+    max-width: 100%;
+    padding: 1.25em;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    background: var(--background-dark);
+    font-weight: 300;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    color: var(--white-color);
+
+    --glow-x: 50%;
+    --glow-y: 50%;
+    --glow-intensity: 0;
+    --glow-radius: 200px;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card__header,
+.card__content {
+    display: flex;
+    position: relative;
+    color: var(--white);
+}
+
+.card__header {
+    gap: 0.75em;
+    justify-content: space-between;
+}
+
+.card__content {
+    flex-direction: column;
+}
+
+.card__label {
+    font-size: 16px;
+}
+
+.card__title,
+.card__description {
+    --clamp-title: 1;
+    --clamp-desc: 2;
+}
+
+.card__title {
+    font-weight: 400;
+    font-size: 16px;
+    margin: 0 0 0.25em;
+}
+
+.card__description {
+    font-size: 12px;
+    line-height: 1.2;
+    opacity: 0.9;
+}
+
+.card--text-autohide .card__title,
+.card--text-autohide .card__description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card--text-autohide .card__title {
+    -webkit-line-clamp: var(--clamp-title);
+    line-clamp: var(--clamp-title);
+}
+
+.card--text-autohide .card__description {
+    -webkit-line-clamp: var(--clamp-desc);
+    line-clamp: var(--clamp-desc);
+}
+
+/* Modern Card Hover Effects */
+.card--modern {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.card--modern:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+}
+
+.card--glow {
+    position: relative;
+    overflow: hidden;
+}
+
+.card--glow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent, rgba(132, 0, 255, 0.1), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+}
+
+.card--glow:hover::before {
+    transform: translateX(100%);
+}
+
+/* Particle Container */
+.particle-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--purple-primary);
+    box-shadow: 0 0 6px var(--purple-glow);
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* Global Spotlight */
+.global-spotlight {
+    position: fixed;
+    width: 800px;
+    height: 800px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle,
+        rgba(132, 0, 255, 0.15) 0%,
+        rgba(132, 0, 255, 0.08) 15%,
+        rgba(132, 0, 255, 0.04) 25%,
+        rgba(132, 0, 255, 0.02) 40%,
+        rgba(132, 0, 255, 0.01) 65%,
+        transparent 70%
+    );
+    z-index: 200;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: screen;
+}
+
+/* Responsive Design */
+@media (max-width: 599px) {
+    .card-grid {
+        grid-template-columns: 1fr;
+        width: 90%;
+        margin: 0 auto;
+        padding: 0.5em;
+    }
+
+    .card {
+        width: 100%;
+        min-height: 180px;
+    }
+}
+
+@media (min-width: 600px) {
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .card-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .card:nth-child(3) {
+        grid-column: span 2;
+        grid-row: span 2;
+    }
+
+    .card:nth-child(4) {
+        grid-column: 1 / span 2;
+        grid-row: 2 / span 2;
+    }
+
+    .card:nth-child(6) {
+        grid-column: 4;
+        grid-row: 3;
+    }
+}
+
+/* Enhanced Bootstrap Card Styles */
+.card {
+    border: none;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.card-img-top {
+    border-radius: 15px 15px 0 0;
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+/* Modern Button Effects */
+.btn {
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+/* Form Enhancements */
+.form-control {
+    border-radius: 10px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(42, 111, 219, 0.25);
+}
+
+/* Loading Animation */
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--primary-color);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Ripple Effect */
+.ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.ripple:active::after {
+    width: 300px;
+    height: 300px;
+}
